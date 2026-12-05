@@ -10,19 +10,13 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        ArrayDeque<Integer>stack = new ArrayDeque<>();
-        ListNode temp = head;
-        while(head!=null){
-            stack.push(head.val);
-            head = head.next;
-        }
-
-        head = temp;
-        while(!stack.isEmpty()){
-            int n = stack.pop();
-            head.val = n;
-            head = head.next;
-        }
-        return temp;
+       ListNode prev = null;
+       while(head!=null){
+        ListNode forward = head.next;
+        head.next = prev;
+        prev = head;
+        head = forward;
+       }
+       return prev;
     }
 }
